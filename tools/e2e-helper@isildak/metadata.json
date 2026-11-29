@@ -1,0 +1,6 @@
+{
+  "name": "Işıldak e2e helper",
+  "description": "Test-only. Drives the launcher inside a headless shell.",
+  "uuid": "e2e-helper@isildak",
+  "shell-version": ["48", "49", "50", "51"]
+}

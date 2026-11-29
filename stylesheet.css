@@ -1,0 +1,286 @@
+/*
+ * Işıldak
+ *
+ * Copyright (C) 2026 ensignalp
+ *
+ * Licensed under the GNU GPL v3 or later.
+ *
+ * All colours live under .isildak-dark / .isildak-light, so neither the shell
+ * theme nor other extensions (blur, panel themes) can bleed in. The search
+ * field resets use !important because the shell theme's StEntry:focus rule
+ * draws an inset ring with !important.
+ */
+
+/* ───────────── top bar button ───────────── */
+
+#panel .panel-button.isildak-indicator {
+  -natural-hpadding: 5px;
+  -minimum-hpadding: 3px;
+}
+
+/* ───────────── frame ───────────── */
+
+.isildak-screen {
+  background-color: transparent;
+}
+
+.isildak-card {
+  border-radius: 16px;
+  border: 1px solid transparent;
+}
+
+.isildak-dark .isildak-card {
+  background-color: rgba(28, 28, 31, 0.97);
+  border-color: rgba(255, 255, 255, 0.09);
+  box-shadow: 0 22px 56px 0 rgba(0, 0, 0, 0.55);
+  color: #ececf1;
+}
+
+.isildak-light .isildak-card {
+  background-color: rgba(252, 252, 253, 0.98);
+  border-color: rgba(0, 0, 0, 0.09);
+  box-shadow: 0 22px 56px 0 rgba(0, 0, 0, 0.22);
+  color: #1d1d1f;
+}
+
+.isildak-rule { height: 1px; }
+.isildak-dark .isildak-rule { background-color: rgba(255, 255, 255, 0.07); }
+.isildak-light .isildak-rule { background-color: rgba(0, 0, 0, 0.07); }
+
+/* ───────────── search line ───────────── */
+
+.isildak-search {
+  padding: 15px 20px;
+  spacing: 12px;
+}
+
+.isildak-search-glyph-box {
+  width: 24px;
+  height: 24px;
+}
+
+.isildak-dark .isildak-search-glyph { color: rgba(235, 235, 245, 0.45); }
+.isildak-light .isildak-search-glyph { color: rgba(60, 60, 67, 0.5); }
+
+.isildak-search-field,
+.isildak-search-field:hover,
+.isildak-search-field:focus,
+.isildak-search-field:insensitive {
+  background-color: transparent !important;
+  box-shadow: none !important;
+  border-width: 0 !important;
+  border-radius: 0 !important;
+  padding: 2px 0 !important;
+  margin: 0;
+  font-weight: 400;
+}
+
+.isildak-dark .isildak-search-field,
+.isildak-dark .isildak-search-field:hover,
+.isildak-dark .isildak-search-field:focus {
+  color: #f2f2f7 !important;
+  caret-color: #f2f2f7;
+  selection-background-color: rgba(255, 255, 255, 0.22);
+  selected-color: #ffffff;
+}
+
+.isildak-light .isildak-search-field,
+.isildak-light .isildak-search-field:hover,
+.isildak-light .isildak-search-field:focus {
+  color: #1d1d1f !important;
+  caret-color: #1d1d1f;
+  selection-background-color: rgba(0, 0, 0, 0.14);
+  selected-color: #1d1d1f;
+}
+
+.isildak-dark .isildak-search-field StLabel.hint-text { color: rgba(235, 235, 245, 0.34); margin-left: 0; }
+.isildak-light .isildak-search-field StLabel.hint-text { color: rgba(60, 60, 67, 0.4); margin-left: 0; }
+
+.isildak-chip {
+  font-size: 0.78em;
+  font-weight: 600;
+  padding: 3px 10px;
+  border-radius: 7px;
+}
+
+.isildak-dark .isildak-chip { background-color: rgba(255, 255, 255, 0.1); color: #f2f2f7; }
+.isildak-light .isildak-chip { background-color: rgba(0, 0, 0, 0.07); color: #1d1d1f; }
+
+/* ───────────── result list ───────────── */
+
+.isildak-list {
+  padding: 6px 8px 8px 8px;
+  spacing: 1px;
+}
+
+.isildak-heading {
+  font-size: 0.74em;
+  font-weight: 600;
+  padding: 10px 12px 4px 12px;
+}
+
+.isildak-heading.first { padding-top: 4px; }
+.isildak-dark .isildak-heading { color: rgba(235, 235, 245, 0.42); }
+.isildak-light .isildak-heading { color: rgba(60, 60, 67, 0.5); }
+
+.isildak-row {
+  padding: 7px 10px;
+  border-radius: 10px;
+  border-width: 0;
+  background-color: transparent;
+  text-align: left;
+  transition-duration: 90ms;
+}
+
+.isildak-row.compact { padding: 4px 10px; }
+
+.isildak-dark .isildak-row { color: #ececf1; }
+.isildak-light .isildak-row { color: #1d1d1f; }
+.isildak-dark .isildak-row:hover { background-color: rgba(255, 255, 255, 0.05); }
+.isildak-light .isildak-row:hover { background-color: rgba(0, 0, 0, 0.035); }
+
+/* default "subtle" highlight; accent/custom fills come inline with .filled */
+.isildak-dark .isildak-row.selected { background-color: rgba(255, 255, 255, 0.095); }
+.isildak-light .isildak-row.selected { background-color: rgba(0, 0, 0, 0.06); }
+
+.isildak-row.selected.filled,
+.isildak-row.selected.filled .isildak-row-title { color: #ffffff; }
+.isildak-row.selected.filled .isildak-row-subtitle,
+.isildak-row.selected.filled .isildak-row-kind { color: rgba(255, 255, 255, 0.78); }
+.isildak-row.selected.filled .isildak-keycap { background-color: rgba(255, 255, 255, 0.2); color: #ffffff; }
+
+.isildak-row-icon { margin-right: 12px; }
+
+.isildak-row-title {
+  font-size: 0.98em;
+  font-weight: 500;
+}
+
+.isildak-row-subtitle {
+  font-size: 0.8em;
+  padding-top: 1px;
+}
+
+.isildak-dark .isildak-row-subtitle { color: rgba(235, 235, 245, 0.5); }
+.isildak-light .isildak-row-subtitle { color: rgba(60, 60, 67, 0.6); }
+
+.isildak-row-extras {
+  spacing: 8px;
+  padding-left: 12px;
+}
+
+.isildak-row-kind { font-size: 0.78em; }
+.isildak-dark .isildak-row-kind { color: rgba(235, 235, 245, 0.42); }
+.isildak-light .isildak-row-kind { color: rgba(60, 60, 67, 0.5); }
+
+.isildak-keycap {
+  font-size: 0.7em;
+  font-weight: 600;
+  padding: 2px 6px;
+  border-radius: 5px;
+  min-width: 14px;
+  text-align: center;
+}
+
+.isildak-dark .isildak-keycap { background-color: rgba(255, 255, 255, 0.07); color: rgba(235, 235, 245, 0.5); }
+.isildak-light .isildak-keycap { background-color: rgba(0, 0, 0, 0.05); color: rgba(60, 60, 67, 0.6); }
+
+.isildak-swatch {
+  border-radius: 8px;
+  border: 1px solid rgba(127, 127, 127, 0.4);
+}
+
+.isildak-emoji { text-align: center; }
+
+/* ───────────── action bar ───────────── */
+
+.isildak-bar {
+  padding: 8px 14px 8px 18px;
+  font-size: 0.78em;
+  border-top: 1px solid transparent;
+}
+
+.isildak-dark .isildak-bar { background-color: rgba(255, 255, 255, 0.025); border-color: rgba(255, 255, 255, 0.07); }
+.isildak-light .isildak-bar { background-color: rgba(0, 0, 0, 0.02); border-color: rgba(0, 0, 0, 0.07); }
+
+.isildak-dark .isildak-bar-note { color: rgba(235, 235, 245, 0.45); }
+.isildak-light .isildak-bar-note { color: rgba(60, 60, 67, 0.55); }
+
+.isildak-bar-keys { spacing: 16px; }
+.isildak-bar-hint { spacing: 4px; }
+
+.isildak-bar-label {
+  font-weight: 500;
+  padding-right: 3px;
+}
+
+.isildak-dark .isildak-bar-label { color: rgba(235, 235, 245, 0.8); }
+.isildak-light .isildak-bar-label { color: rgba(29, 29, 31, 0.8); }
+
+.isildak-bar-key {
+  font-size: 0.92em;
+  font-weight: 600;
+  padding: 1px 5px;
+  border-radius: 4px;
+  min-width: 10px;
+  text-align: center;
+}
+
+.isildak-dark .isildak-bar-key { background-color: rgba(255, 255, 255, 0.08); color: rgba(235, 235, 245, 0.62); }
+.isildak-light .isildak-bar-key { background-color: rgba(0, 0, 0, 0.06); color: rgba(60, 60, 67, 0.7); }
+
+/* ───────────── Quick Look side ───────────── */
+
+.isildak-side { border-left: 1px solid transparent; }
+.isildak-dark .isildak-side { border-color: rgba(255, 255, 255, 0.07); background-color: rgba(255, 255, 255, 0.018); }
+.isildak-light .isildak-side { border-color: rgba(0, 0, 0, 0.07); background-color: rgba(0, 0, 0, 0.015); }
+
+.isildak-preview-body {
+  padding: 16px 18px;
+  spacing: 10px;
+}
+
+.isildak-preview-title {
+  font-weight: 600;
+  font-size: 1.02em;
+}
+
+.isildak-preview-text { font-size: 0.9em; }
+
+.isildak-preview-code {
+  font-family: monospace;
+  font-size: 0.8em;
+}
+
+.isildak-preview-icon { margin: 8px 0; }
+
+.isildak-preview-swatch {
+  border-radius: 10px;
+  border: 1px solid rgba(127, 127, 127, 0.4);
+}
+
+.isildak-preview-meta {
+  spacing: 4px;
+  padding-top: 10px;
+  border-top: 1px solid transparent;
+  font-size: 0.8em;
+}
+
+.isildak-dark .isildak-preview-meta { border-color: rgba(255, 255, 255, 0.07); }
+.isildak-light .isildak-preview-meta { border-color: rgba(0, 0, 0, 0.07); }
+
+.isildak-preview-meta-row { spacing: 10px; }
+.isildak-preview-meta-key { min-width: 90px; }
+
+.isildak-dark .isildak-preview-meta-key,
+.isildak-dark .isildak-preview-empty,
+.isildak-dark .isildak-chat-note { color: rgba(235, 235, 245, 0.45); }
+.isildak-light .isildak-preview-meta-key,
+.isildak-light .isildak-preview-empty,
+.isildak-light .isildak-chat-note { color: rgba(60, 60, 67, 0.55); }
+
+/* ───────────── AI chat ───────────── */
+
+.isildak-chat-question { margin-top: 6px; }
+.isildak-chat-answer { font-size: 0.93em; }
+.isildak-chat-note { font-size: 0.8em; }

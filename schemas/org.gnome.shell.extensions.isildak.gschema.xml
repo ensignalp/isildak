@@ -1,0 +1,493 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<schemalist>
+  <schema id="org.gnome.shell.extensions.isildak"
+    path="/org/gnome/shell/extensions/isildak/"
+    gettext-domain="isildak">
+
+    <!-- ───────────── Shortcut & behaviour ───────────── -->
+
+    <key type="as" name="shortcut-key">
+      <default>["&lt;Control&gt;&lt;Super&gt;space"]</default>
+      <summary>Hotkeys that open and close Işıldak</summary>
+      <description>First entry: main hotkey. Optional second entry: an extra one,
+        for example Alt+Space after freeing it from GNOME in the preferences.</description>
+    </key>
+
+    <key type="s" name="open-on-monitor">
+      <choices>
+        <choice value="primary"/>
+        <choice value="mouse"/>
+        <choice value="focused-window"/>
+      </choices>
+      <default>"mouse"</default>
+      <summary>Monitor the launcher opens on</summary>
+    </key>
+
+    <key type="b" name="escape-clears-first">
+      <default>true</default>
+      <summary>Escape clears the query before closing</summary>
+    </key>
+
+    <key type="b" name="remember-last-query">
+      <default>false</default>
+      <summary>Reopen with the previous query selected</summary>
+    </key>
+
+    <key type="b" name="show-panel-icon">
+      <default>true</default>
+      <summary>Put a Işıldak button in the top bar</summary>
+    </key>
+
+    <!-- ───────────── Appearance ───────────── -->
+
+    <key type="s" name="theme">
+      <choices>
+        <choice value="system"/>
+        <choice value="dark"/>
+        <choice value="light"/>
+      </choices>
+      <default>"system"</default>
+      <summary>Launcher colour theme</summary>
+      <description>"system" follows the GNOME Shell theme (light/dark style).</description>
+    </key>
+
+    <key type="s" name="background-color">
+      <default>""</default>
+      <summary>Custom panel background colour</summary>
+      <description>Any CSS colour. Empty uses the theme colour.</description>
+    </key>
+
+    <key type="s" name="selection-style">
+      <choices>
+        <choice value="subtle"/>
+        <choice value="accent"/>
+        <choice value="custom"/>
+      </choices>
+      <default>"subtle"</default>
+      <summary>Selected row style: subtle tint, GNOME accent colour, or the custom colour</summary>
+    </key>
+
+    <key type="b" name="show-section-headers">
+      <default>true</default>
+      <summary>Group main-search results under headers (Applications, Commands, …)</summary>
+    </key>
+
+    <key type="s" name="selection-color">
+      <default>"rgba(0, 122, 255, 0.9)"</default>
+      <summary>Colour for the highlighted row when the style is "custom"</summary>
+    </key>
+
+    <key type="i" name="launcher-width">
+      <default>700</default>
+      <range min="420" max="1100"/>
+      <summary>Launcher width in pixels</summary>
+    </key>
+
+    <key type="i" name="top-offset-percent">
+      <default>22</default>
+      <range min="0" max="60"/>
+      <summary>Distance from the top of the monitor, in percent</summary>
+    </key>
+
+    <key type="i" name="corner-radius">
+      <default>16</default>
+      <range min="0" max="32"/>
+      <summary>Corner radius of the launcher panel</summary>
+    </key>
+
+    <key type="i" name="entry-font-size">
+      <default>21</default>
+      <range min="12" max="36"/>
+      <summary>Search box font size in pixels</summary>
+    </key>
+
+    <key type="s" name="search-placeholder-text">
+      <default>"Search apps, files, calculate…"</default>
+      <summary>Grey hint shown in the empty search field</summary>
+    </key>
+
+    <key type="b" name="show-entry-icon">
+      <default>true</default>
+      <summary>Draw the magnifier glyph before the search field</summary>
+    </key>
+
+    <key type="i" name="entry-icon-size">
+      <default>20</default>
+      <range min="12" max="28"/>
+      <summary>Magnifier glyph size in pixels</summary>
+    </key>
+
+    <key type="i" name="result-icon-size">
+      <default>30</default>
+      <range min="16" max="48"/>
+      <summary>Result icon size</summary>
+    </key>
+
+    <key type="b" name="compact-rows">
+      <default>false</default>
+      <summary>Compact result rows (no subtitles, less padding)</summary>
+    </key>
+
+    <key type="b" name="show-type-labels">
+      <default>false</default>
+      <summary>Show the result kind (Application, File, …) on the right</summary>
+    </key>
+
+    <key type="b" name="show-quick-select-hints">
+      <default>true</default>
+      <summary>Show Alt+1…9 hints on the first nine rows</summary>
+    </key>
+
+    <key type="b" name="show-footer">
+      <default>true</default>
+      <summary>Show the action bar under the results</summary>
+    </key>
+
+    <key type="i" name="dim-background">
+      <default>0</default>
+      <range min="0" max="80"/>
+      <summary>Darken the screen behind the launcher, in percent</summary>
+    </key>
+
+    <key type="i" name="animation-duration">
+      <default>150</default>
+      <range min="0" max="500"/>
+      <summary>Open/close animation duration in ms (0 disables)</summary>
+    </key>
+
+    <!-- ───────────── Results ───────────── -->
+
+    <key type="i" name="max-results">
+      <default>9</default>
+      <range min="3" max="20"/>
+      <summary>Maximum number of result rows</summary>
+    </key>
+
+    <key type="b" name="show-recent-on-empty">
+      <default>true</default>
+      <summary>Show frequently used apps when the query is empty</summary>
+    </key>
+
+    <key type="b" name="enable-frecency">
+      <default>true</default>
+      <summary>Rank apps by how often and how recently they were launched</summary>
+    </key>
+
+    <key type="i" name="history-clear-request">
+      <default>0</default>
+      <summary>Internal: bumped by preferences to clear launch history</summary>
+    </key>
+
+    <!-- ───────────── Providers ───────────── -->
+
+    <key type="b" name="enable-apps">
+      <default>true</default>
+      <summary>Search applications</summary>
+    </key>
+
+    <key type="b" name="enable-calculator">
+      <default>true</default>
+      <summary>Inline calculator</summary>
+    </key>
+
+    <key type="b" name="enable-units">
+      <default>true</default>
+      <summary>Unit conversion (10 km to mi)</summary>
+    </key>
+
+    <key type="b" name="enable-currency">
+      <default>true</default>
+      <summary>Currency conversion (100 usd to eur)</summary>
+      <description>Fetches daily ECB reference rates from api.frankfurter.dev.
+        Only the base currency is sent; your query never leaves the machine.</description>
+    </key>
+
+    <key type="s" name="default-currency">
+      <default>"USD"</default>
+      <summary>Target currency when a query names only one (e.g. "250 eur")</summary>
+    </key>
+
+    <key type="b" name="enable-files">
+      <default>true</default>
+      <summary>Search files and folders</summary>
+    </key>
+
+    <key type="i" name="file-min-query-length">
+      <default>2</default>
+      <range min="1" max="6"/>
+      <summary>Minimum query length before files are searched</summary>
+    </key>
+
+    <key type="b" name="enable-web">
+      <default>true</default>
+      <summary>Show the web search fallback</summary>
+    </key>
+
+    <key type="s" name="search-engine-url">
+      <default>"https://www.google.com/search?q=%s"</default>
+      <summary>Address used by the "Search web" row</summary>
+      <description>Any search address; %s stands for the typed words.</description>
+    </key>
+
+    <!-- ───────────── Clipboard history ───────────── -->
+
+    <key type="b" name="enable-clipboard-history">
+      <default>true</default>
+      <summary>Record clipboard history</summary>
+      <description>Text, colours and images copied while the session is unlocked.
+        Entries marked secret by password managers are never stored.</description>
+    </key>
+
+    <key type="as" name="clipboard-shortcut">
+      <default>["&lt;Control&gt;&lt;Super&gt;v"]</default>
+      <summary>Shortcut that opens clipboard history directly</summary>
+    </key>
+
+    <key type="i" name="clipboard-limit">
+      <default>200</default>
+      <range min="10" max="1000"/>
+      <summary>Unpinned entries kept</summary>
+    </key>
+
+    <key type="b" name="clipboard-save-images">
+      <default>true</default>
+      <summary>Keep copied images</summary>
+    </key>
+
+    <key type="b" name="clipboard-paste-on-select">
+      <default>true</default>
+      <summary>Enter pastes into the previous window (otherwise only copies)</summary>
+    </key>
+
+    <key type="i" name="clipboard-clear-request">
+      <default>0</default>
+      <summary>Internal: bumped by preferences to clear clipboard history</summary>
+    </key>
+
+    <!-- ───────────── Window management ───────────── -->
+
+    <key type="b" name="enable-window-commands">
+      <default>true</default>
+      <summary>Offer window commands (Left Half, Maximize, …) in search</summary>
+    </key>
+
+    <key type="i" name="window-gap">
+      <default>0</default>
+      <range min="0" max="64"/>
+      <summary>Gap around snapped windows in pixels</summary>
+    </key>
+
+    <key type="i" name="almost-maximize-percent">
+      <default>90</default>
+      <range min="50" max="98"/>
+      <summary>Size used by Almost Maximize, in percent of the screen</summary>
+    </key>
+
+    <key type="as" name="wm-left-half">
+      <default>[]</default>
+      <summary>Shortcut: window left half</summary>
+    </key>
+    <key type="as" name="wm-right-half">
+      <default>[]</default>
+      <summary>Shortcut: window right half</summary>
+    </key>
+    <key type="as" name="wm-top-half">
+      <default>[]</default>
+      <summary>Shortcut: window top half</summary>
+    </key>
+    <key type="as" name="wm-bottom-half">
+      <default>[]</default>
+      <summary>Shortcut: window bottom half</summary>
+    </key>
+    <key type="as" name="wm-top-left">
+      <default>[]</default>
+      <summary>Shortcut: window top left</summary>
+    </key>
+    <key type="as" name="wm-top-right">
+      <default>[]</default>
+      <summary>Shortcut: window top right</summary>
+    </key>
+    <key type="as" name="wm-bottom-left">
+      <default>[]</default>
+      <summary>Shortcut: window bottom left</summary>
+    </key>
+    <key type="as" name="wm-bottom-right">
+      <default>[]</default>
+      <summary>Shortcut: window bottom right</summary>
+    </key>
+    <key type="as" name="wm-left-third">
+      <default>[]</default>
+      <summary>Shortcut: window left third</summary>
+    </key>
+    <key type="as" name="wm-center-third">
+      <default>[]</default>
+      <summary>Shortcut: window center third</summary>
+    </key>
+    <key type="as" name="wm-right-third">
+      <default>[]</default>
+      <summary>Shortcut: window right third</summary>
+    </key>
+    <key type="as" name="wm-left-two-thirds">
+      <default>[]</default>
+      <summary>Shortcut: window left two thirds</summary>
+    </key>
+    <key type="as" name="wm-right-two-thirds">
+      <default>[]</default>
+      <summary>Shortcut: window right two thirds</summary>
+    </key>
+    <key type="as" name="wm-fill">
+      <default>[]</default>
+      <summary>Shortcut: window fill</summary>
+    </key>
+    <key type="as" name="wm-maximize">
+      <default>[]</default>
+      <summary>Shortcut: window maximize</summary>
+    </key>
+    <key type="as" name="wm-almost-maximize">
+      <default>[]</default>
+      <summary>Shortcut: window almost maximize</summary>
+    </key>
+    <key type="as" name="wm-center">
+      <default>[]</default>
+      <summary>Shortcut: window center</summary>
+    </key>
+    <key type="as" name="wm-restore">
+      <default>[]</default>
+      <summary>Shortcut: window restore</summary>
+    </key>
+    <key type="as" name="wm-next-display">
+      <default>[]</default>
+      <summary>Shortcut: window next display</summary>
+    </key>
+    <key type="as" name="wm-previous-display">
+      <default>[]</default>
+      <summary>Shortcut: window previous display</summary>
+    </key>
+    <key type="as" name="wm-minimize">
+      <default>[]</default>
+      <summary>Shortcut: window minimize</summary>
+    </key>
+    <key type="as" name="wm-fullscreen">
+      <default>[]</default>
+      <summary>Shortcut: window fullscreen</summary>
+    </key>
+    <key type="as" name="wm-close">
+      <default>[]</default>
+      <summary>Shortcut: window close</summary>
+    </key>
+
+    <!-- ───────────── Files, preview, snippets, system ───────────── -->
+
+    <key type="as" name="file-search-roots">
+      <default>["~"]</default>
+      <summary>Folders searched by the Files and Contents modes</summary>
+    </key>
+
+    <key type="as" name="file-search-excludes">
+      <default>["node_modules", ".git", ".cache", "__pycache__", ".venv", "venv", "target", "build", "dist", ".gradle", "Android"]</default>
+      <summary>Folder names skipped by file and content search</summary>
+    </key>
+
+    <key type="b" name="file-search-hidden">
+      <default>false</default>
+      <summary>Include hidden files and folders</summary>
+    </key>
+
+    <key type="b" name="auto-preview">
+      <default>true</default>
+      <summary>Open the preview automatically in clipboard, files, contents and snippets</summary>
+    </key>
+
+    <key type="i" name="preview-width">
+      <default>420</default>
+      <range min="280" max="760"/>
+      <summary>Preview pane width in pixels</summary>
+    </key>
+
+    <key type="a(sss)" name="snippets">
+      <default>[("Today's date", "today", "{date}"), ("Timestamp", "now", "{datetime}")]</default>
+      <summary>Text snippets: (name, keyword, text)</summary>
+      <description>Placeholders: {date} {time} {datetime} {weekday} {year}
+        {clipboard} {uuid}; {{ and }} for literal braces.</description>
+    </key>
+
+    <key type="b" name="enable-system-commands">
+      <default>true</default>
+      <summary>System commands in search (Wi-Fi, Bluetooth, dark mode, power…)</summary>
+    </key>
+
+    <!-- ───────────── Developer: projects, GitHub, shell, scripts ───────────── -->
+
+    <key type="b" name="enable-projects">
+      <default>true</default>
+      <summary>Recent editor projects in the main search</summary>
+    </key>
+
+    <key type="b" name="enable-github">
+      <default>true</default>
+      <summary>Offer the GitHub mode (uses the gh CLI login)</summary>
+    </key>
+
+    <key type="s" name="terminal-shell">
+      <default>""</default>
+      <summary>Shell used for commands (empty: $SHELL)</summary>
+    </key>
+
+    <key type="s" name="preferred-terminal">
+      <default>""</default>
+      <summary>Terminal emulator (empty: first one found)</summary>
+    </key>
+
+    <key type="i" name="terminal-timeout">
+      <default>30</default>
+      <range min="2" max="900"/>
+      <summary>Seconds before an inline command is stopped</summary>
+    </key>
+
+    <key type="b" name="enable-scripts">
+      <default>true</default>
+      <summary>Script commands in search</summary>
+    </key>
+
+    <key type="as" name="script-dirs">
+      <default>["~/.config/isildak/scripts"]</default>
+      <summary>Folders scanned for script commands</summary>
+    </key>
+
+    <!-- ───────────── AI ───────────── -->
+
+    <key type="s" name="ai-model">
+      <default>"claude-opus-5-5"</default>
+      <summary>Claude model id</summary>
+    </key>
+
+    <key type="s" name="ai-effort">
+      <choices>
+        <choice value="low"/>
+        <choice value="medium"/>
+        <choice value="high"/>
+        <choice value="xhigh"/>
+        <choice value="max"/>
+      </choices>
+      <default>"medium"</default>
+      <summary>Effort: how much the model thinks before answering</summary>
+    </key>
+
+    <key type="s" name="ai-system-prompt">
+      <default>""</default>
+      <summary>Custom system prompt (empty: built-in)</summary>
+    </key>
+
+    <key type="b" name="ai-in-search">
+      <default>true</default>
+      <summary>Offer “Ask Claude” at the bottom of the main search</summary>
+    </key>
+
+    <key type="a(ss)" name="ai-mcp-servers">
+      <default>[]</default>
+      <summary>Remote MCP servers (name, https URL) for the MCP connector</summary>
+      <description>Tokens are stored in the GNOME keyring, not here.</description>
+    </key>
+
+  </schema>
+</schemalist>

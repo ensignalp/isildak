@@ -1,0 +1,29 @@
+{
+  "name": "Işıldak",
+  "description": "GNOME için Spotlight ve Raycast tarzı, klavyeyle çalışan hızlı başlatıcı: öğrenen uygulama araması, hesap makinesi, birim ve döviz çevirici, pano geçmişi, pencere yerleştirme, dosya ve içerik araması, snippet'ler, sistem kontrolleri, projeler, GitHub, kabuk komutları ve Claude.\n\nSpotlight/Raycast-style keyboard launcher for GNOME Shell (Wayland & X11).",
+  "author": "ensignalp",
+  "uuid": "isildak@ensignalp",
+  "shell-version": [
+    "48",
+    "49",
+    "50",
+    "51"
+  ],
+  "icon": "icon",
+  "url": "https://github.com/ensignalp/isildak",
+  "gettext-domain": "isildak",
+  "version": 1,
+  "keywords": [
+    "launcher",
+    "spotlight",
+    "raycast",
+    "search",
+    "arama",
+    "başlatıcı",
+    "clipboard",
+    "window",
+    "calculator",
+    "isildak"
+  ],
+  "settings-schema": "org.gnome.shell.extensions.isildak"
+}
